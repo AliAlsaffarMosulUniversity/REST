@@ -117,6 +117,23 @@
   0%,77%{background-position:100% center}
   98%,100%{background-position:0% center}
 }
+
+.city-gallery{position:absolute;z-index:2;right:2.4%;top:50%;width:19%;transform:translateY(-50%);padding:5px;border:1px solid #d1ad666d;border-radius:14px;background:#101d38;box-shadow:0 10px 22px #060d205e;text-align:right}
+.city-photo{position:relative;margin:0;overflow:hidden;border-radius:9px;aspect-ratio:4/3;background:#1e2b43}
+.city-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.city-photo figcaption{position:absolute;inset:auto 0 0;padding:12px 7px 4px;background:linear-gradient(transparent,#080e1be8);color:#fff;font-size:clamp(.64rem,1.2vw,.79rem);font-weight:700}
+.city-controls{display:flex;gap:3px;justify-content:center;padding-top:4px}
+.city-controls button{display:grid;place-items:center;width:36px;height:29px;border:0;border-radius:6px;background:#293756;color:#fff;line-height:1}
+.city-controls button:hover{background:#4e4161}
+.photo-credits{margin-top:6px}.photo-credits summary{cursor:pointer}.photo-credits a{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+  .city-photo:not([hidden]){animation:city-arrive .65s ease both}
+  @keyframes city-arrive{from{opacity:.35}to{opacity:1}}
+}
+@media(max-width:760px){
+  .hero{padding-bottom:155px}
+  .city-gallery{top:auto;bottom:12px;right:4%;width:clamp(114px,31vw,145px);transform:none}
+}
 </style>
 </head>
 <body>
@@ -144,6 +161,13 @@
   <div class="heritage-frame" style="--landmark:url('./hatra-gold.webp');--delay:15s"><img src="./hatra-gold.webp" alt="" decoding="async"></div>
   <div class="heritage-frame" style="--landmark:url('./mosul-gateway-gold.webp');--delay:18s"><img src="./mosul-gateway-gold.webp" alt="" decoding="async"></div>
 </div>
+<section class="city-gallery" aria-label="صور الموصل اليوم">
+<div class="city-photos">  <figure class="city-photo"><img src="./today-campus.webp" alt="" width="860" height="645" decoding="async"><figcaption>بوابة جامعة الموصل</figcaption></figure>
+  <figure class="city-photo" hidden><img src="./today-jumhuriya.webp" alt="" width="860" height="645" decoding="async"><figcaption>منتزه الجمهورية</figcaption></figure>
+  <figure class="city-photo" hidden><img src="./today-library.webp" alt="" width="860" height="645" decoding="async"><figcaption>المكتبة المركزية</figcaption></figure>
+  <figure class="city-photo" hidden><img src="./today-tawalib.webp" alt="" width="860" height="645" decoding="async"><figcaption>حديقة الطواب</figcaption></figure></div>
+<div class="city-controls"><button type="button" id="city-next" aria-label="الصورة التالية">‹</button><button type="button" id="city-toggle" aria-label="إيقاف عرض الصور">Ⅱ</button></div>
+</section>
 <div class="hero-copy">
 <p class="eyebrow">المؤتمر العلمي المحلي</p>
 <h1 id="title">دليل ضيافة المؤتمر</h1>
@@ -169,8 +193,31 @@
 </nav>
 </section>
 </main>
-<footer><div class="wrap">كلية الإدارة والاقتصاد · جامعة الموصل</div></footer>
+<footer><div class="wrap">كلية الإدارة والاقتصاد · جامعة الموصل<details class="photo-credits"><summary>مصادر الصور</summary><p>الصور من تصوير الدبوني: <a href="https://commons.wikimedia.org/wiki/File:Main_Gate_%28Bab_al-Ri%27asah%29_University_of_Mosul.jpg">بوابة جامعة الموصل</a>، <a href="https://commons.wikimedia.org/wiki/File:%D9%85%D9%86%D8%AA%D8%B2%D9%87_%D8%A7%D9%84%D8%AC%D9%85%D9%87%D9%88%D8%B1%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D9%88%D8%B5%D9%84.jpg">منتزه الجمهورية</a>، <a href="https://commons.wikimedia.org/wiki/File:Mosul_University_Central_Library_entrance_2.jpg">المكتبة المركزية</a>، <a href="https://commons.wikimedia.org/wiki/File:Tawalib_Park_Mosul_4.jpg">حديقة الطواب</a>. جرى تصغيرها للعرض، وهي مرخّصة وفق <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar">CC BY-SA 4.0</a>.</p></details></div></footer>
 <script>
+const cityPhotos = Array.from(document.querySelectorAll('.city-photo'));
+const cityNext = document.getElementById('city-next');
+const cityToggle = document.getElementById('city-toggle');
+let cityIndex = 0;
+let cityTimer;
+function nextCityPhoto() {
+  cityPhotos[cityIndex].hidden = true;
+  cityIndex = (cityIndex + 1) % cityPhotos.length;
+  cityPhotos[cityIndex].hidden = false;
+}
+function toggleCityRotation(play) {
+  clearInterval(cityTimer);
+  cityTimer = play ? setInterval(nextCityPhoto, 4500) : undefined;
+  cityToggle.textContent = play ? 'Ⅱ' : '▶';
+  cityToggle.setAttribute('aria-label', play ? 'إيقاف عرض الصور' : 'تشغيل عرض الصور');
+}
+cityNext.addEventListener('click', nextCityPhoto);
+cityToggle.addEventListener('click', () => toggleCityRotation(!cityTimer));
+const cityMotion = matchMedia('(prefers-reduced-motion: reduce)');
+cityMotion.addEventListener('change', event => toggleCityRotation(!event.matches));
+toggleCityRotation(!cityMotion.matches);
+
+
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Offline setup unavailable', error));
 }
