@@ -61,14 +61,15 @@
   .mosul-heritage-minaret{right:10px}
   .mosul-heritage-arch{left:10px}
 }
+.install-tip{padding:8px 12px;margin-block:0 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#fff5df;font-size:.88rem}
 </style>
 </head>
 <body>
 <a class="skip" href="#restaurant">انتقل إلى مواعيد الوجبات</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="./"><span class="brand-emblem" aria-hidden="true"><img class="logo" src="./college-logo.jpg" alt="" width="48" height="48"><img class="logo university-logo" src="./mosul-university-logo.png" alt="" width="48" height="48"></span><span>كلية الإدارة والاقتصاد<small>جامعة الموصل</small></span></a>
-<button class="button install" id="install" type="button" hidden><span class="install-icon" aria-hidden="true">&#8595;</span>تثبيت التطبيق</button>
-</div></header>
+<button class="button install" id="install" type="button" aria-controls="install-tip" aria-expanded="false"><span class="install-icon" aria-hidden="true">&#8595;</span>تثبيت التطبيق</button>
+</div><p id="install-tip" class="install-tip wrap" role="status" hidden></p></header>
 <main class="wrap">
 <section class="hero" id="conference" aria-labelledby="title">
 <img class="mosul-heritage mosul-heritage-minaret" src="./mosul-minaret.webp" alt="" width="220" height="280">
@@ -99,25 +100,47 @@
 <footer><div class="wrap">كلية الإدارة والاقتصاد · جامعة الموصل</div></footer>
 <script>
 const installButton = document.getElementById('install');
+const installTip = document.getElementById('install-tip');
 let installPrompt;
+installButton.hidden = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+function setInstallTip(visible) {
+  installTip.hidden = !visible;
+  installButton.setAttribute('aria-expanded', String(visible));
+}
 
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();
   installPrompt = event;
   installButton.hidden = false;
+  setInstallTip(false);
 });
 
 window.addEventListener('appinstalled', () => {
   installPrompt = undefined;
   installButton.hidden = true;
+  setInstallTip(false);
 });
 
-installButton.addEventListener('click', () => {
-  if (!installPrompt) return;
-  const prompt = installPrompt;
-  installPrompt = undefined;
-  installButton.hidden = true;
-  prompt.prompt().catch(error => console.warn('App installation unavailable', error));
+installButton.addEventListener('click', async () => {
+  if (installPrompt) {
+    const prompt = installPrompt;
+    installPrompt = undefined;
+    try {
+      const result = await prompt.prompt();
+      if (result.outcome === 'accepted') installButton.hidden = true;
+      return;
+    } catch (error) {
+      console.warn('App installation unavailable', error);
+    }
+  }
+  const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  installTip.textContent = appleMobile
+    ? 'في Safari، اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية.'
+    : 'افتح الرابط في Chrome أو Edge واختر تثبيت التطبيق من قائمة المتصفح.';
+  setInstallTip(installTip.hidden);
+  if (!installTip.hidden) installTip.scrollIntoView({block: 'nearest'});
 });
 
 if ('serviceWorker' in navigator) {
