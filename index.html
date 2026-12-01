@@ -25,13 +25,21 @@
 }
 @keyframes emblem-swap{0%,100%{opacity:1}50%{opacity:0}}
 @keyframes emblem-glow{0%,100%{opacity:.85}15%,85%{opacity:0}}
+/* Keep installation within easy reach without covering the guide. */
+.install{gap:9px;border:1px solid #ad8240;border-radius:100px;background:#f4d492;color:#101d38;box-shadow:0 4px 14px #101d3826;white-space:nowrap}
+.install:hover{background:#ffe6ad;color:#101d38}
+.install-icon{font-size:1.15em;line-height:1}
+@media(max-width:640px){
+  body:has(#install:not([hidden])){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  #install{position:fixed;z-index:3;inset-inline:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100% - 32px));min-height:50px;margin-inline:auto;box-shadow:0 6px 24px #101d3859}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#restaurant">انتقل إلى مواعيد الوجبات</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="./"><span class="brand-emblem" aria-hidden="true"><img class="logo" src="./college-logo.jpg" alt="" width="48" height="48"><img class="logo university-logo" src="./mosul-university-logo.png" alt="" width="48" height="48"></span><span>كلية الإدارة والاقتصاد<small>جامعة الموصل</small></span></a>
-<button class="button install" id="install" type="button" hidden>تثبيت التطبيق</button>
+<button class="button install" id="install" type="button" hidden><span class="install-icon" aria-hidden="true">&#8595;</span>تثبيت التطبيق</button>
 </div></header>
 <main class="wrap">
 <section class="hero" id="conference" aria-labelledby="title">
