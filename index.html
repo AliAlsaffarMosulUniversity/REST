@@ -61,7 +61,7 @@
 .motif-finance i:nth-child(2){height:12px}
 .motif-finance i:nth-child(3){height:17px}
 @media(max-width:760px){
-  .hero{padding-bottom:108px}
+  .hero{padding-bottom:78px}
   .hero-copy{max-width:100%}
   .top .wrap{min-height:86px}
   .hero-lamassu{height:68px}
@@ -120,7 +120,7 @@
   98%,100%{background-position:0% center}
 }
 
-.city-gallery{position:absolute;z-index:2;right:2.4%;top:50%;width:19%;transform:translateY(-50%);padding:5px;border:1px solid #d1ad666d;border-radius:14px;background:#101d38;box-shadow:0 10px 22px #060d205e;text-align:right}
+.city-gallery{width:min(100%,330px);margin:18px auto 0;padding:6px;border:1px solid #d1ad666d;border-radius:14px;background:#101d38;box-shadow:0 7px 20px #060d2033;text-align:right}
 .city-photo{position:relative;margin:0;overflow:hidden;border-radius:9px;aspect-ratio:4/3;background:#1e2b43}
 .city-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .city-photo figcaption{position:absolute;inset:auto 0 0;padding:12px 7px 4px;background:linear-gradient(transparent,#080e1be8);color:#fff;font-size:clamp(.64rem,1.2vw,.79rem);font-weight:700}
@@ -131,10 +131,6 @@
 @media(prefers-reduced-motion:no-preference){
   .city-photo:not([hidden]){animation:city-arrive .65s ease both}
   @keyframes city-arrive{from{opacity:.35}to{opacity:1}}
-}
-@media(max-width:760px){
-  .hero{padding-bottom:155px}
-  .city-gallery{top:auto;bottom:12px;right:4%;width:clamp(114px,31vw,145px);transform:none}
 }
 
 .gallery-zoom{position:absolute;inset:0;border:0;background:transparent;color:#fff;cursor:zoom-in;pointer-events:auto}
@@ -166,7 +162,6 @@
 .album-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;max-height:none;background:#273651}
 .album-card span{display:block;padding:7px;font-size:.78rem;line-height:1.5}
 .album-source{display:inline-block;margin-top:8px;color:#f4d492;text-decoration:underline}
-@media(max-width:760px){.hero{padding-bottom:188px}}
 </style>
 </head>
 <body>
@@ -195,6 +190,15 @@
   <span class="motif motif-network">&#8943;</span>
   <span class="motif motif-code">&lt;/&gt;</span>
 </div>
+<div class="hero-copy">
+<p class="eyebrow">المؤتمر العلمي المحلي</p>
+<h1 id="title">دليل ضيافة المؤتمر</h1>
+<p class="topic">تكامل الذكاء الاصطناعي وحوكمته في العلوم الإدارية والمحاسبية والمالية لتعزيز الاستدامة المؤسسية<span>تحديات الحاضر وآفاق المستقبل</span></p>
+<p class="conference-date">موعد انعقاد المؤتمر للفترة من <bdi><time datetime="2026-12-23">23</time>–<time datetime="2026-12-24">24</time></bdi> كانون الأول <bdi>2026</bdi></p>
+<p class="sponsor"><img class="logo" src="./cbi-logo.png" alt="" width="38" height="38"><span class="sponsor-glint">برعاية البنك المركزي العراقي – فرع الموصل</span></p>
+<a class="button" href="#restaurant">مواعيد الغداء والعشاء</a>
+</div>
+</section>
 <section class="city-gallery" aria-label="صور كلية الإدارة والاقتصاد وجامعة الموصل">
 <div class="city-photos">
   <figure class="city-photo" data-title="بوابة جامعة الموصل" data-description="باب الرئاسة، المدخل الرئيسي لجامعة الموصل. التُقطت الصورة في أيلول 2024."><img src="./today-campus.webp" alt="" width="860" height="645" decoding="async"><figcaption>بوابة جامعة الموصل</figcaption><button class="gallery-zoom photo-zoom" type="button" aria-label="تكبير بوابة جامعة الموصل وعرض التفاصيل"></button></figure>
@@ -204,15 +208,6 @@
 </div>
 <div class="city-controls"><button type="button" id="city-next" aria-label="الصورة التالية">‹</button><button type="button" id="city-toggle" aria-label="إيقاف عرض الصور">Ⅱ</button></div>
 <button type="button" class="album-open" id="album-open">ألبوم الجامعة · 50 صورة</button>
-</section>
-<div class="hero-copy">
-<p class="eyebrow">المؤتمر العلمي المحلي</p>
-<h1 id="title">دليل ضيافة المؤتمر</h1>
-<p class="topic">تكامل الذكاء الاصطناعي وحوكمته في العلوم الإدارية والمحاسبية والمالية لتعزيز الاستدامة المؤسسية<span>تحديات الحاضر وآفاق المستقبل</span></p>
-<p class="conference-date">موعد انعقاد المؤتمر للفترة من <bdi><time datetime="2026-12-23">23</time>–<time datetime="2026-12-24">24</time></bdi> كانون الأول <bdi>2026</bdi></p>
-<p class="sponsor"><img class="logo" src="./cbi-logo.png" alt="" width="38" height="38"><span class="sponsor-glint">برعاية البنك المركزي العراقي – فرع الموصل</span></p>
-<a class="button" href="#restaurant">مواعيد الغداء والعشاء</a>
-</div>
 </section>
 <section class="hospitality" id="restaurant" aria-labelledby="venue">
 <p class="section-label">ضيافة الباحثين</p>
