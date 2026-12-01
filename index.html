@@ -43,6 +43,15 @@
 .hero .sponsor .logo{width:28px;height:28px}
 .hero .button{min-height:44px;padding:5px 13px;font-size:.88rem}
 .hero .conference-date{margin:0 0 12px;color:#f4d492;font-size:.9rem;font-weight:700;text-wrap:balance}
+
+@media(prefers-reduced-motion:no-preference){
+  .hero::before{animation:hero-drift 13s ease-in-out infinite alternate}
+  .hero::after{animation:hero-drift 16s ease-in-out infinite alternate-reverse}
+}
+@keyframes hero-drift{
+  from{transform:translate(0,0);opacity:.62}
+  to{transform:translate(24px,17px) scale(1.1);opacity:1}
+}
 </style>
 </head>
 <body>
