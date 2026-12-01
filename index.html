@@ -42,13 +42,46 @@
   to{transform:translate(24px,17px) scale(1.1);opacity:1}
 }
 
-.mosul-heritage{position:absolute;z-index:-1;pointer-events:none;top:50%;width:clamp(100px,15vw,175px);height:auto;aspect-ratio:11/14;object-fit:contain;transform:translateY(-50%);opacity:.72}
-.mosul-heritage-minaret{right:clamp(14px,2.8vw,30px)}
-.mosul-heritage-arch{left:clamp(14px,2.8vw,30px)}
-@media(max-width:999px){
-  .mosul-heritage{width:clamp(57px,13vw,125px);top:auto;bottom:12px;transform:none;opacity:.22}
-  .mosul-heritage-minaret{right:10px}
-  .mosul-heritage-arch{left:10px}
+
+.hero-copy{position:relative;z-index:1;max-width:56%;margin-inline:auto}
+.hero-lamassu{position:absolute;left:2%;top:50%;width:22%;transform:translateY(-50%);pointer-events:none}
+.hero-lamassu img{display:block;width:100%;height:auto}
+.hero-lamassu::after{content:"";position:absolute;inset:0;opacity:0;mask:url('./mosul-lamassu.webp') center/100% 100% no-repeat;background:linear-gradient(115deg,transparent 39%,#f9d67f88 46%,#fff7d9 50%,#f9d67f88 54%,transparent 61%) -150% center/220% 100% no-repeat}
+.hero-motifs{position:absolute;inset:0;pointer-events:none;color:#d5be93}
+.motif{position:absolute;display:grid;place-items:center;width:38px;height:38px;border:1px solid currentColor;border-radius:12px;opacity:.24;font:23px/1 "Segoe UI Symbol",sans-serif}
+.motif-ai{top:18%;right:9%}
+.motif-ai i{width:15px;height:15px;border:1px solid currentColor;border-radius:3px;box-shadow:0 -7px 0 -5px currentColor,0 7px 0 -5px currentColor,-7px 0 0 -5px currentColor,7px 0 0 -5px currentColor}
+.motif-governance{top:43%;right:15%}
+.motif-accounting{bottom:15%;right:8%}
+.motif-finance{top:13%;left:19%;display:flex;align-items:end;justify-content:center;gap:3px;padding-bottom:9px}
+.motif-finance i{display:block;width:4px;height:7px;background:currentColor;border-radius:1px}
+.motif-finance i:nth-child(2){height:12px}
+.motif-finance i:nth-child(3){height:17px}
+@media(max-width:760px){
+  .hero{padding-bottom:108px}
+  .hero-copy{max-width:100%}
+  .hero-lamassu{left:4%;top:auto;bottom:12px;width:clamp(98px,26vw,153px);transform:none}
+  .motif{width:28px;height:28px;border-radius:8px;font-size:17px}
+  .motif-ai{top:auto;bottom:62px;right:18%}
+  .motif-governance{top:auto;bottom:24px;right:32%}
+  .motif-accounting{bottom:20px;right:8%}
+  .motif-finance{top:auto;bottom:62px;left:40%;padding-bottom:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-lamassu::after{animation:lamassu-glint 3s linear infinite}
+  .motif{animation:motif-float 7s ease-in-out infinite alternate}
+  .motif-governance,.motif-finance{animation-delay:-3s}
+  .motif-accounting{animation-delay:-5s}
+}
+@keyframes lamassu-glint{
+  0%,78%{opacity:0;background-position:100% center}
+  81%{opacity:.86}
+  95%{opacity:.76;background-position:0% center}
+  98%,100%{opacity:0;background-position:0% center}
+}
+@keyframes motif-float{
+  from{transform:translateY(0) rotate(-5deg);opacity:.19}
+  to{transform:translateY(-10px) rotate(5deg);opacity:.34}
 }
 </style>
 </head>
@@ -59,14 +92,21 @@
 </div></header>
 <main class="wrap">
 <section class="hero" id="conference" aria-labelledby="title">
-<img class="mosul-heritage mosul-heritage-minaret" src="./mosul-minaret.webp" alt="" width="220" height="280">
-<img class="mosul-heritage mosul-heritage-arch" src="./mosul-arch.webp" alt="" width="220" height="280">
+<div class="hero-motifs" aria-hidden="true">
+  <span class="motif motif-ai"><i></i></span>
+  <span class="motif motif-governance">&#9878;&#65038;</span>
+  <span class="motif motif-accounting">&#8721;</span>
+  <span class="motif motif-finance"><i></i><i></i><i></i></span>
+</div>
+<div class="hero-lamassu" aria-hidden="true"><img src="./mosul-lamassu.webp" alt="" width="637" height="540"></div>
+<div class="hero-copy">
 <p class="eyebrow">المؤتمر العلمي المحلي</p>
 <h1 id="title">دليل ضيافة المؤتمر</h1>
 <p class="topic">تكامل الذكاء الاصطناعي وحوكمته في العلوم الإدارية والمحاسبية والمالية لتعزيز الاستدامة المؤسسية<span>تحديات الحاضر وآفاق المستقبل</span></p>
 <p class="conference-date">موعد انعقاد المؤتمر للفترة من <bdi><time datetime="2026-12-23">23</time>–<time datetime="2026-12-24">24</time></bdi> كانون الأول <bdi>2026</bdi></p>
 <p class="sponsor"><img class="logo" src="./cbi-logo.png" alt="" width="38" height="38">برعاية البنك المركزي العراقي – فرع الموصل</p>
 <a class="button" href="#restaurant">مواعيد الغداء والعشاء</a>
+</div>
 </section>
 <section class="hospitality" id="restaurant" aria-labelledby="venue">
 <p class="section-label">ضيافة الباحثين</p>
