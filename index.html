@@ -12,6 +12,9 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .hero{background:#102b35;grid-template-columns:minmax(0,1fr) 24%;border:1px solid #2a5153;box-shadow:0 16px 40px #183b3920}.hero:before{background:radial-gradient(ellipse at left bottom,#236258,transparent 70%)}.conference-intro .sponsor{display:inline-block;margin:0 0 19px;padding:7px 13px;border:1px solid #ead2a060;border-radius:9px;background:#f8dc9d12;color:#ffe1a2}.conference-intro .sponsor strong{color:inherit}.organizer{margin:0 0 14px;color:#cae9dc;font-size:clamp(1rem,2vw,1.2rem)}.conference-intro h1{margin:0;font-size:clamp(1.65rem,3.2vw,2.75rem);line-height:1.55;text-wrap:balance}.conference-intro h1 span{display:block;margin-top:10px;color:#ffdb98;font-size:.65em}@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
 .hero{padding:clamp(18px,3.4vw,40px);grid-template-columns:minmax(0,1fr) 19%;gap:18px}.conference-intro h1{font-size:clamp(1.35rem,2.55vw,2.1rem);line-height:1.45;text-wrap:wrap}.conference-intro h1 span{margin-top:6px;font-size:.72em}.conference-intro .sponsor{margin-bottom:12px}.sponsor img{width:44px;height:44px}.organizer{margin-bottom:10px}@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hospitality-title{width:fit-content;max-width:100%;padding:8px 16px;border:1px solid #a97927;border-radius:12px;background:#fff8e8;color:#5a3c12;font-size:clamp(1.1rem,2.3vw,1.45rem);box-shadow:0 0 8px #c98e4740;animation:hospitality-glow 2s ease-in-out infinite}
+@keyframes hospitality-glow{0%,100%{box-shadow:0 0 8px #c98e4740}50%{border-color:#c8902f;box-shadow:0 0 18px #d6a445ab}}
+@media(prefers-reduced-motion:reduce){.hospitality-title{animation:none}}
 </style>
 </head>
 <body>
@@ -29,7 +32,7 @@
 <div class="art" aria-hidden="true"><span class="orbit"></span><span class="orbit"></span><span class="orbit"></span><span class="core"></span></div>
 </section>
 <section id="restaurant" aria-labelledby="restaurant-title">
-<h2 class="section-title" id="restaurant-title">المطعم</h2>
+<h2 class="section-title hospitality-title" id="restaurant-title">ضيافة السادة الباحثين ستكون في مطعم واو.</h2>
 <div class="location">
 <div class="details"><h3>مطعم واو</h3><p>الموصل، حي الأندلس، سايدين الغابات السريع</p>
 <dl style="display:grid;gap:8px;margin:0 0 20px">
