@@ -135,6 +135,21 @@
   .hero{padding-bottom:155px}
   .city-gallery{top:auto;bottom:12px;right:4%;width:clamp(114px,31vw,145px);transform:none}
 }
+
+.gallery-zoom{position:absolute;inset:0;border:0;background:transparent;color:#fff;cursor:zoom-in;pointer-events:auto}
+.gallery-zoom::before,.gallery-zoom::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
+.gallery-zoom::before{top:8px;left:8px;width:25px;height:25px;border:1px solid #f4d49284;border-radius:50%;background:#101d38e8}
+.gallery-zoom::after{top:14px;left:14px;width:10px;height:10px;border:2px solid #f4d492;border-radius:50%;box-shadow:4px 4px 0 -3px #f4d492}
+.gallery-zoom:hover::before{background:#4d3e52}
+.gallery-zoom:focus-visible{outline:2px solid #f4d492;outline-offset:-2px}
+.heritage-zoom{border-radius:12px}
+.heritage-paused .heritage-frame,.heritage-paused .heritage-frame::after{animation-play-state:paused}
+.gallery-detail{width:min(780px,calc(100% - 24px));max-height:calc(100% - 24px);border:1px solid #d2ad6e;border-radius:18px;background:#101d38;color:#e0e5ef;padding:clamp(14px,3vw,26px)}
+.gallery-detail::backdrop{background:#080f20bb}
+.gallery-detail form{display:flex;justify-content:flex-end;margin-bottom:12px}
+.gallery-detail img{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain}
+.gallery-detail h2{margin:12px 0 2px;color:#f4d492;font-size:clamp(1.2rem,4vw,1.75rem)}
+.gallery-detail p{margin:0}
 </style>
 </head>
 <body>
@@ -153,20 +168,23 @@
   <span class="motif motif-network">&#8943;</span>
   <span class="motif motif-code">&lt;/&gt;</span>
 </div>
-<div class="hero-lamassu" aria-hidden="true">
-  <div class="heritage-frame" style="--landmark:url('./mosul-lamassu.webp');--delay:0s"><img src="./mosul-lamassu.webp" alt="" decoding="async"></div>
-  <div class="heritage-frame" style="--landmark:url('./mosul-hadba-gold.webp');--delay:3s"><img src="./mosul-hadba-gold.webp" alt="" decoding="async"></div>
-  <div class="heritage-frame" style="--landmark:url('./mosul-great-mosque-gold.webp');--delay:6s"><img src="./mosul-great-mosque-gold.webp" alt="" decoding="async"></div>
-  <div class="heritage-frame" style="--landmark:url('./mosul-saddam-mosque-gold.webp');--delay:9s"><img src="./mosul-saddam-mosque-gold.webp" alt="" decoding="async"></div>
-  <div class="heritage-frame" style="--landmark:url('./mosul-bashtabia-gold.webp');--delay:12s"><img src="./mosul-bashtabia-gold.webp" alt="" decoding="async"></div>
-  <div class="heritage-frame" style="--landmark:url('./hatra-gold.webp');--delay:15s"><img src="./hatra-gold.webp" alt="" decoding="async"></div>
-  <div class="heritage-frame" style="--landmark:url('./mosul-gateway-gold.webp');--delay:18s"><img src="./mosul-gateway-gold.webp" alt="" decoding="async"></div>
+<div class="hero-lamassu">
+  <div class="heritage-frame" data-title="لاماسو" data-description="حارس آشوري مجنّح برأس إنسان وجسم حيوان قوي، ارتبط بمداخل القصور في نينوى القديمة." style="--landmark:url('./mosul-lamassu.webp');--delay:0s"><img src="./mosul-lamassu.webp" alt="" decoding="async"></div>
+  <div class="heritage-frame" data-title="منارة الحدباء" data-description="المئذنة المائلة للجامع النوري في الموصل القديمة، ومن أبرز معالم المدينة." style="--landmark:url('./mosul-hadba-gold.webp');--delay:3s"><img src="./mosul-hadba-gold.webp" alt="" decoding="async"></div>
+  <div class="heritage-frame" data-title="الجامع النوري الكبير" data-description="جامع تاريخي في الموصل القديمة، ويضم مجمّعه منارة الحدباء." style="--landmark:url('./mosul-great-mosque-gold.webp');--delay:6s"><img src="./mosul-great-mosque-gold.webp" alt="" decoding="async"></div>
+  <div class="heritage-frame" data-title="جامع صدام الكبير" data-description="تصوّر فني لمشروع جامع الموصل الكبير في حي الثقافة، المعروف سابقًا باسم جامع صدام." style="--landmark:url('./mosul-saddam-mosque-gold.webp');--delay:9s"><img src="./mosul-saddam-mosque-gold.webp" alt="" decoding="async"></div>
+  <div class="heritage-frame" data-title="قلعة باشطابيا" data-description="حصن تاريخي على ضفة دجلة ضمن منظومة أسوار الموصل القديمة." style="--landmark:url('./mosul-bashtabia-gold.webp');--delay:12s"><img src="./mosul-bashtabia-gold.webp" alt="" decoding="async"></div>
+  <div class="heritage-frame" data-title="الحضر" data-description="مدينة أثرية في نينوى تتميز بواجهاتها الحجرية وأواوينها الواسعة." style="--landmark:url('./hatra-gold.webp');--delay:15s"><img src="./hatra-gold.webp" alt="" decoding="async"></div>
+  <div class="heritage-frame" data-title="بوابة موصلية قديمة" data-description="تصوّر فني لمدخل من بيوت الموصل القديمة، مستوحى من الأقواس المدببة والزخارف الحجرية." style="--landmark:url('./mosul-gateway-gold.webp');--delay:18s"><img src="./mosul-gateway-gold.webp" alt="" decoding="async"></div>
+  <button class="gallery-zoom heritage-zoom" type="button" aria-label="تكبير المجسّم وعرض تفاصيله"></button>
 </div>
 <section class="city-gallery" aria-label="صور كلية الإدارة والاقتصاد وجامعة الموصل">
 <div class="city-photos">
-  <figure class="city-photo city-photo-college"><img src="./today-college.webp" alt="" width="860" height="484" decoding="async"><figcaption>كلية الإدارة والاقتصاد</figcaption></figure>
-  <figure class="city-photo" hidden><img src="./today-campus.webp" alt="" width="860" height="645" decoding="async"><figcaption>بوابة جامعة الموصل</figcaption></figure>
-  <figure class="city-photo" hidden><img src="./today-library.webp" alt="" width="860" height="645" decoding="async"><figcaption>المكتبة المركزية</figcaption></figure>
+  <figure class="city-photo city-photo-college" data-title="كلية الإدارة والاقتصاد" data-description="صورة لمبنى كلية الإدارة والاقتصاد في جامعة الموصل، التُقطت في كانون الأول 2024."><img src="./today-college.webp" alt="" width="860" height="484" decoding="async"><figcaption>كلية الإدارة والاقتصاد</figcaption><button class="gallery-zoom photo-zoom" type="button" aria-label="تكبير كلية الإدارة والاقتصاد وعرض التفاصيل"></button></figure>
+  <figure class="city-photo" data-title="بوابة جامعة الموصل" data-description="باب الرئاسة، المدخل الرئيسي لجامعة الموصل. التُقطت الصورة في أيلول 2024." hidden><img src="./today-campus.webp" alt="" width="860" height="645" decoding="async"><figcaption>بوابة جامعة الموصل</figcaption><button class="gallery-zoom photo-zoom" type="button" aria-label="تكبير بوابة جامعة الموصل وعرض التفاصيل"></button></figure>
+  <figure class="city-photo" data-title="المكتبة المركزية" data-description="مدخل المكتبة المركزية في جامعة الموصل، ويظهر أمامه تمثال الملك الآشوري آشور بانيبال. التُقطت الصورة في تموز 2024." hidden><img src="./today-library.webp" alt="" width="860" height="645" decoding="async"><figcaption>المكتبة المركزية</figcaption><button class="gallery-zoom photo-zoom" type="button" aria-label="تكبير المكتبة المركزية وعرض التفاصيل"></button></figure>
+  <figure class="city-photo" data-title="مسرح جامعة الموصل الكبير" data-description="صورة لمسرح جامعة الموصل الكبير، التُقطت في كانون الثاني 2025." hidden><img src="./today-theatre.webp" alt="" width="1200" height="676" decoding="async"><figcaption>مسرح جامعة الموصل الكبير</figcaption><button class="gallery-zoom photo-zoom" type="button" aria-label="تكبير مسرح جامعة الموصل الكبير وعرض التفاصيل"></button></figure>
+  <figure class="city-photo" data-title="مركز دراسات الموصل" data-description="المبنى القديم لمركز دراسات الموصل في جامعة الموصل، في صورة التُقطت في كانون الأول 2024." hidden><img src="./today-studies.webp" alt="" width="1200" height="900" decoding="async"><figcaption>مركز دراسات الموصل</figcaption><button class="gallery-zoom photo-zoom" type="button" aria-label="تكبير مركز دراسات الموصل وعرض التفاصيل"></button></figure>
 </div>
 <div class="city-controls"><button type="button" id="city-next" aria-label="الصورة التالية">‹</button><button type="button" id="city-toggle" aria-label="إيقاف عرض الصور">Ⅱ</button></div>
 </section>
@@ -195,7 +213,14 @@
 </nav>
 </section>
 </main>
-<footer><div class="wrap">كلية الإدارة والاقتصاد · جامعة الموصل<details class="photo-credits"><summary>مصادر الصور</summary><p><a href="https://commons.wikimedia.org/wiki/File:%D9%83%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9_%D9%88%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF_%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D8%A7%D9%84%D9%85%D9%88%D8%B5%D9%84.jpg">كلية الإدارة والاقتصاد</a> تصوير Ali.tinbo. صور الجامعة من تصوير الدبوني: <a href="https://commons.wikimedia.org/wiki/File:Main_Gate_%28Bab_al-Ri%27asah%29_University_of_Mosul.jpg">بوابة جامعة الموصل</a>، <a href="https://commons.wikimedia.org/wiki/File:Mosul_University_Central_Library_entrance_2.jpg">المكتبة المركزية</a>. جرى تصغيرها للعرض، وهي مرخّصة وفق <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar">CC BY-SA 4.0</a>.</p></details></div></footer>
+<footer><div class="wrap">كلية الإدارة والاقتصاد · جامعة الموصل<details class="photo-credits"><summary>مصادر الصور</summary><p><a href="https://commons.wikimedia.org/wiki/File:%D9%83%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9_%D9%88%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF_%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D8%A7%D9%84%D9%85%D9%88%D8%B5%D9%84.jpg">كلية الإدارة والاقتصاد</a> تصوير Ali.tinbo. صور الجامعة من تصوير الدبوني: <a href="https://commons.wikimedia.org/wiki/File:Main_Gate_%28Bab_al-Ri%27asah%29_University_of_Mosul.jpg">بوابة جامعة الموصل</a>، <a href="https://commons.wikimedia.org/wiki/File:Mosul_University_Central_Library_entrance_2.jpg">المكتبة المركزية</a>، <a href="https://commons.wikimedia.org/wiki/File:Mosul_Studies_Center_University_of_Mosul.jpg">مركز دراسات الموصل</a>. <a href="https://commons.wikimedia.org/wiki/File:Grand_University_Theatre-University_of_Mosul.jpg">المسرح الكبير</a> تصوير Abdulsalam Al Dabbagh. جرى تصغيرها للعرض، وهي مرخّصة وفق <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar">CC BY-SA 4.0</a>.</p></details></div></footer>
+
+<dialog id="gallery-detail" class="gallery-detail" aria-labelledby="gallery-detail-title" aria-describedby="gallery-detail-description">
+  <form method="dialog"><button type="submit" class="button" autofocus>إغلاق</button></form>
+  <img id="gallery-detail-image" alt="">
+  <h2 id="gallery-detail-title"></h2>
+  <p id="gallery-detail-description"></p>
+</dialog>
 <script>
 const cityPhotos = Array.from(document.querySelectorAll('.city-photo'));
 const cityNext = document.getElementById('city-next');
@@ -219,6 +244,44 @@ const cityMotion = matchMedia('(prefers-reduced-motion: reduce)');
 cityMotion.addEventListener('change', event => toggleCityRotation(!event.matches));
 toggleCityRotation(!cityMotion.matches);
 
+
+
+const galleryDetail = document.getElementById('gallery-detail');
+const heritageGallery = document.querySelector('.hero-lamassu');
+let galleryTrigger;
+let resumeCityRotation;
+
+function openGalleryDetail(frame, trigger) {
+  const image = document.getElementById('gallery-detail-image');
+  galleryTrigger = trigger;
+  resumeCityRotation = !!cityTimer;
+  clearInterval(cityTimer);
+  cityTimer = undefined;
+  heritageGallery.classList.add('heritage-paused');
+  image.src = frame.querySelector('img').src;
+  image.alt = frame.dataset.title;
+  document.getElementById('gallery-detail-title').textContent = frame.dataset.title;
+  document.getElementById('gallery-detail-description').textContent = frame.dataset.description;
+  galleryDetail.showModal();
+}
+
+for (const photo of cityPhotos) {
+  const trigger = photo.querySelector('.photo-zoom');
+  trigger.addEventListener('click', () => openGalleryDetail(photo, trigger));
+}
+const heritageTrigger = heritageGallery.querySelector('.heritage-zoom');
+heritageTrigger.addEventListener('click', () => {
+  const frames = [...heritageGallery.querySelectorAll('.heritage-frame')];
+  const visible = frames.reduce((best, frame) =>
+    Number(getComputedStyle(frame).opacity) > Number(getComputedStyle(best).opacity) ? frame : best
+  );
+  openGalleryDetail(visible, heritageTrigger);
+});
+galleryDetail.addEventListener('close', () => {
+  heritageGallery.classList.remove('heritage-paused');
+  toggleCityRotation(resumeCityRotation && !cityMotion.matches);
+  galleryTrigger.focus();
+});
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Offline setup unavailable', error));
