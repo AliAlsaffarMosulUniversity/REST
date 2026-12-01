@@ -107,6 +107,16 @@
   .motif-network{animation-delay:-4s}
   .motif-code{animation-delay:-6s}
 }
+
+@media(prefers-reduced-motion:no-preference){
+  @supports(background-clip:text){
+    .sponsor-glint{color:transparent;background:linear-gradient(112deg,#e0e5ef 40%,#b7c6da 46%,#fff 50%,#c9d5e4 54%,#e0e5ef 60%) 100% center/245% 100%;background-clip:text;animation:sponsor-silver-sweep 3s linear infinite}
+  }
+}
+@keyframes sponsor-silver-sweep{
+  0%,77%{background-position:100% center}
+  98%,100%{background-position:0% center}
+}
 </style>
 </head>
 <body>
@@ -137,7 +147,7 @@
 <h1 id="title">دليل ضيافة المؤتمر</h1>
 <p class="topic">تكامل الذكاء الاصطناعي وحوكمته في العلوم الإدارية والمحاسبية والمالية لتعزيز الاستدامة المؤسسية<span>تحديات الحاضر وآفاق المستقبل</span></p>
 <p class="conference-date">موعد انعقاد المؤتمر للفترة من <bdi><time datetime="2026-12-23">23</time>–<time datetime="2026-12-24">24</time></bdi> كانون الأول <bdi>2026</bdi></p>
-<p class="sponsor"><img class="logo" src="./cbi-logo.png" alt="" width="38" height="38">برعاية البنك المركزي العراقي – فرع الموصل</p>
+<p class="sponsor"><img class="logo" src="./cbi-logo.png" alt="" width="38" height="38"><span class="sponsor-glint">برعاية البنك المركزي العراقي – فرع الموصل</span></p>
 <a class="button" href="#restaurant">مواعيد الغداء والعشاء</a>
 </div>
 </section>
