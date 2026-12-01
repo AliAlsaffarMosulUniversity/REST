@@ -52,6 +52,15 @@
   from{transform:translate(0,0);opacity:.62}
   to{transform:translate(24px,17px) scale(1.1);opacity:1}
 }
+
+.mosul-heritage{position:absolute;z-index:-1;pointer-events:none;top:50%;width:clamp(100px,15vw,175px);height:auto;aspect-ratio:11/14;object-fit:contain;transform:translateY(-50%);opacity:.72}
+.mosul-heritage-minaret{right:clamp(14px,2.8vw,30px)}
+.mosul-heritage-arch{left:clamp(14px,2.8vw,30px)}
+@media(max-width:999px){
+  .mosul-heritage{width:clamp(57px,13vw,125px);top:auto;bottom:12px;transform:none;opacity:.22}
+  .mosul-heritage-minaret{right:10px}
+  .mosul-heritage-arch{left:10px}
+}
 </style>
 </head>
 <body>
@@ -62,6 +71,8 @@
 </div></header>
 <main class="wrap">
 <section class="hero" id="conference" aria-labelledby="title">
+<img class="mosul-heritage mosul-heritage-minaret" src="./mosul-minaret.webp" alt="" width="220" height="280">
+<img class="mosul-heritage mosul-heritage-arch" src="./mosul-arch.webp" alt="" width="220" height="280">
 <p class="eyebrow">المؤتمر العلمي المحلي</p>
 <h1 id="title">دليل ضيافة المؤتمر</h1>
 <p class="topic">تكامل الذكاء الاصطناعي وحوكمته في العلوم الإدارية والمحاسبية والمالية لتعزيز الاستدامة المؤسسية<span>تحديات الحاضر وآفاق المستقبل</span></p>
