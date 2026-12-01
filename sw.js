@@ -1,7 +1,7 @@
-const cacheName = 'rest-hospitality-v15';
+const cacheName = 'rest-hospitality-v16';
 const scope = self.registration.scope;
 const assets = ['./', './index.html', './college-logo.jpg', './mosul-university-logo.png', './cbi-logo.png', './mosul-lamassu.webp',
-  './mosul-hadba-gold.webp', './mosul-great-mosque-gold.webp', './mosul-bashtabia-gold.webp', './hatra-gold.webp', './mosul-gateway-gold.webp',
+  './mosul-hadba-gold.webp', './mosul-great-mosque-gold.webp', './mosul-saddam-mosque-gold.webp', './mosul-bashtabia-gold.webp', './hatra-gold.webp', './mosul-gateway-gold.webp',
   './hospitality-192.svg', './hospitality-192.png', './hospitality-512.png']
   .map(path => new URL(path, scope).href);
 
