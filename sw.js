@@ -1,4 +1,4 @@
-const cacheName = 'rest-hospitality-v1';
+const cacheName = 'rest-hospitality-v2';
 const scope = self.registration.scope;
 const assets = ['./', './index.html', './college-logo.jpg', './cbi-logo.png',
   './manifest.webmanifest', './hospitality-192.svg', './hospitality-192.png', './hospitality-512.png']
