@@ -28,8 +28,8 @@
 .hero h1{margin-bottom:10px;color:#f4d492;font-size:clamp(1.55rem,3.6vw,2.6rem);line-height:1.35}
 .hero .topic{max-width:650px;margin-bottom:12px;color:#e0e5ef;font-size:clamp(.9rem,1.8vw,1.08rem);line-height:1.7;text-wrap:balance}
 .hero .topic span{color:#e9c98d}
-.hero .sponsor{margin-bottom:12px;color:#d4dce9;font-size:.8rem}
-.hero .sponsor .logo{width:28px;height:28px}
+.hero .sponsor{gap:12px;margin-bottom:14px;color:#e0e5ef;font-size:clamp(1rem,2vw,1.25rem);font-weight:700;line-height:1.5}
+.hero .sponsor .logo{width:clamp(40px,5vw,54px);height:clamp(40px,5vw,54px)}
 .hero .button{min-height:44px;padding:5px 13px;font-size:.88rem}
 .hero .conference-date{margin:0 0 12px;color:#f4d492;font-size:.9rem;font-weight:700;text-wrap:balance}
 
@@ -80,8 +80,25 @@
   98%,100%{opacity:0;background-position:0% center}
 }
 @keyframes motif-float{
-  from{transform:translateY(0) rotate(-5deg);opacity:.19}
-  to{transform:translateY(-10px) rotate(5deg);opacity:.34}
+  from{transform:translate(-9px,3px) rotate(-5deg);opacity:.19}
+  to{transform:translate(9px,-6px) rotate(5deg);opacity:.34}
+}
+
+.motif-robot{top:15%;right:18%}
+.motif-robot i{position:relative;width:19px;height:13px;border:1px solid currentColor;border-radius:4px}
+.motif-robot i::before{content:"";position:absolute;top:-5px;left:8px;height:4px;border-left:1px solid currentColor}
+.motif-robot i::after{content:"";position:absolute;top:4px;left:4px;width:2px;height:2px;border-radius:50%;background:currentColor;box-shadow:7px 0 currentColor}
+.motif-network{bottom:17%;left:16%;font-size:30px}
+.motif-code{bottom:32%;right:6%;font:700 12px/1 monospace;direction:ltr}
+@media(max-width:760px){
+  .motif-robot{top:auto;bottom:59px;right:5%}
+  .motif-network{bottom:15px;left:46%;font-size:22px}
+  .motif-code{bottom:60px;right:32%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .motif-robot{animation-delay:-2s}
+  .motif-network{animation-delay:-4s}
+  .motif-code{animation-delay:-6s}
 }
 </style>
 </head>
@@ -97,6 +114,9 @@
   <span class="motif motif-governance">&#9878;&#65038;</span>
   <span class="motif motif-accounting">&#8721;</span>
   <span class="motif motif-finance"><i></i><i></i><i></i></span>
+  <span class="motif motif-robot"><i></i></span>
+  <span class="motif motif-network">&#8943;</span>
+  <span class="motif motif-code">&lt;/&gt;</span>
 </div>
 <div class="hero-lamassu" aria-hidden="true"><img src="./mosul-lamassu.webp" alt="" width="637" height="540"></div>
 <div class="hero-copy">

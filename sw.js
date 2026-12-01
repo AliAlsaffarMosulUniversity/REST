@@ -1,4 +1,4 @@
-const cacheName = 'rest-hospitality-v11';
+const cacheName = 'rest-hospitality-v12';
 const scope = self.registration.scope;
 const assets = ['./', './index.html', './college-logo.jpg', './mosul-university-logo.png', './cbi-logo.png', './mosul-lamassu.webp',
   './hospitality-192.svg', './hospitality-192.png', './hospitality-512.png']
