@@ -44,7 +44,8 @@
 
 
 .hero-copy{position:relative;z-index:1;max-width:56%;margin-inline:auto}
-.hero-lamassu{position:absolute;left:2%;top:50%;width:22%;transform:translateY(-50%);pointer-events:none;aspect-ratio:637/540}
+.top .wrap{min-height:110px;padding-block:9px}
+.hero-lamassu{position:relative;flex:0 0 auto;width:clamp(86px,13vw,145px);height:90px;border-radius:12px;background:#101d38;box-shadow:0 3px 14px #101d3826}
 .heritage-frame{position:absolute;inset:0;opacity:0}
 .heritage-frame:first-child{opacity:1}
 .heritage-frame img{display:block;width:100%;height:100%;object-fit:contain}
@@ -62,7 +63,8 @@
 @media(max-width:760px){
   .hero{padding-bottom:108px}
   .hero-copy{max-width:100%}
-  .hero-lamassu{left:4%;top:auto;bottom:12px;width:clamp(98px,26vw,153px);transform:none}
+  .top .wrap{min-height:86px}
+  .hero-lamassu{height:68px}
   .motif{width:28px;height:28px;border-radius:8px;font-size:17px}
   .motif-ai{top:auto;bottom:62px;right:18%}
   .motif-governance{top:auto;bottom:24px;right:32%}
@@ -170,6 +172,16 @@
 <body>
 <a class="skip" href="#restaurant">انتقل إلى مواعيد الوجبات</a>
 <header class="top"><div class="wrap">
+<div class="hero-lamassu">
+  <div class="heritage-frame" data-title="لاماسو" data-description="حارس آشوري مجنّح برأس إنسان وجسم حيوان قوي، ارتبط بمداخل القصور في نينوى القديمة." style="--landmark:url('./mosul-lamassu.webp');--delay:0s"><img src="./mosul-lamassu.webp" alt="" decoding="async"></div>
+  <div class="heritage-frame" data-title="منارة الحدباء" data-description="المئذنة المائلة للجامع النوري في الموصل القديمة، ومن أبرز معالم المدينة." style="--landmark:url('./mosul-hadba-gold.webp');--delay:3s"><img src="./mosul-hadba-gold.webp" alt="" decoding="async"></div>
+  <div class="heritage-frame" data-title="الجامع النوري الكبير" data-description="جامع تاريخي في الموصل القديمة، ويضم مجمّعه منارة الحدباء." style="--landmark:url('./mosul-great-mosque-gold.webp');--delay:6s"><img src="./mosul-great-mosque-gold.webp" alt="" decoding="async"></div>
+  <div class="heritage-frame" data-title="جامع صدام الكبير" data-description="تصوّر فني لمشروع جامع الموصل الكبير في حي الثقافة، المعروف سابقًا باسم جامع صدام." style="--landmark:url('./mosul-saddam-mosque-gold.webp');--delay:9s"><img src="./mosul-saddam-mosque-gold.webp" alt="" decoding="async"></div>
+  <div class="heritage-frame" data-title="قلعة باشطابيا" data-description="حصن تاريخي على ضفة دجلة ضمن منظومة أسوار الموصل القديمة." style="--landmark:url('./mosul-bashtabia-gold.webp');--delay:12s"><img src="./mosul-bashtabia-gold.webp" alt="" decoding="async"></div>
+  <div class="heritage-frame" data-title="الحضر" data-description="مدينة أثرية في نينوى تتميز بواجهاتها الحجرية وأواوينها الواسعة." style="--landmark:url('./hatra-gold.webp');--delay:15s"><img src="./hatra-gold.webp" alt="" decoding="async"></div>
+  <div class="heritage-frame" data-title="بوابة موصلية قديمة" data-description="تصوّر فني لمدخل من بيوت الموصل القديمة، مستوحى من الأقواس المدببة والزخارف الحجرية." style="--landmark:url('./mosul-gateway-gold.webp');--delay:18s"><img src="./mosul-gateway-gold.webp" alt="" decoding="async"></div>
+  <button class="gallery-zoom heritage-zoom" type="button" aria-label="تكبير المجسّم وعرض تفاصيله"></button>
+</div>
 <a class="brand" href="./"><span class="brand-emblem" aria-hidden="true"><img class="logo" src="./college-logo.jpg" alt="" width="48" height="48"><img class="logo university-logo" src="./mosul-university-logo.png" alt="" width="48" height="48"></span><span>كلية الإدارة والاقتصاد<small>جامعة الموصل</small></span></a>
 </div></header>
 <main class="wrap">
@@ -182,16 +194,6 @@
   <span class="motif motif-robot"><i></i></span>
   <span class="motif motif-network">&#8943;</span>
   <span class="motif motif-code">&lt;/&gt;</span>
-</div>
-<div class="hero-lamassu">
-  <div class="heritage-frame" data-title="لاماسو" data-description="حارس آشوري مجنّح برأس إنسان وجسم حيوان قوي، ارتبط بمداخل القصور في نينوى القديمة." style="--landmark:url('./mosul-lamassu.webp');--delay:0s"><img src="./mosul-lamassu.webp" alt="" decoding="async"></div>
-  <div class="heritage-frame" data-title="منارة الحدباء" data-description="المئذنة المائلة للجامع النوري في الموصل القديمة، ومن أبرز معالم المدينة." style="--landmark:url('./mosul-hadba-gold.webp');--delay:3s"><img src="./mosul-hadba-gold.webp" alt="" decoding="async"></div>
-  <div class="heritage-frame" data-title="الجامع النوري الكبير" data-description="جامع تاريخي في الموصل القديمة، ويضم مجمّعه منارة الحدباء." style="--landmark:url('./mosul-great-mosque-gold.webp');--delay:6s"><img src="./mosul-great-mosque-gold.webp" alt="" decoding="async"></div>
-  <div class="heritage-frame" data-title="جامع صدام الكبير" data-description="تصوّر فني لمشروع جامع الموصل الكبير في حي الثقافة، المعروف سابقًا باسم جامع صدام." style="--landmark:url('./mosul-saddam-mosque-gold.webp');--delay:9s"><img src="./mosul-saddam-mosque-gold.webp" alt="" decoding="async"></div>
-  <div class="heritage-frame" data-title="قلعة باشطابيا" data-description="حصن تاريخي على ضفة دجلة ضمن منظومة أسوار الموصل القديمة." style="--landmark:url('./mosul-bashtabia-gold.webp');--delay:12s"><img src="./mosul-bashtabia-gold.webp" alt="" decoding="async"></div>
-  <div class="heritage-frame" data-title="الحضر" data-description="مدينة أثرية في نينوى تتميز بواجهاتها الحجرية وأواوينها الواسعة." style="--landmark:url('./hatra-gold.webp');--delay:15s"><img src="./hatra-gold.webp" alt="" decoding="async"></div>
-  <div class="heritage-frame" data-title="بوابة موصلية قديمة" data-description="تصوّر فني لمدخل من بيوت الموصل القديمة، مستوحى من الأقواس المدببة والزخارف الحجرية." style="--landmark:url('./mosul-gateway-gold.webp');--delay:18s"><img src="./mosul-gateway-gold.webp" alt="" decoding="async"></div>
-  <button class="gallery-zoom heritage-zoom" type="button" aria-label="تكبير المجسّم وعرض تفاصيله"></button>
 </div>
 <section class="city-gallery" aria-label="صور كلية الإدارة والاقتصاد وجامعة الموصل">
 <div class="city-photos">
