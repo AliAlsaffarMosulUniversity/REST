@@ -169,6 +169,16 @@
 .detail-prev{right:8px}
 .detail-next{left:8px}
 .gallery-detail .detail-count{margin-block:0 8px;color:#f4d492;font-size:.8rem}
+
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
+.program-button{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 24px;border:2px solid #f4d492;border-radius:14px;background:linear-gradient(135deg,#a5323b,#6d1830);color:#fff;font-size:1.08rem;font-weight:700;line-height:1.4;box-shadow:0 6px 20px #0007,0 0 0 4px #f4d49226;transition:transform .2s,box-shadow .2s}
+.program-button svg{flex-shrink:0;color:#f4d492}
+.program-button:hover{transform:translateY(-2px);box-shadow:0 10px 26px #0008,0 0 0 6px #f4d49240}
+.program-button:active{transform:none}
+.program-button:focus-visible{outline-color:#fff}
+.program-button::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#fff5d966 50%,transparent 60%);transform:translateX(-110%)}
+@media(prefers-reduced-motion:no-preference){.program-button::after{animation:program-shine 4.5s ease-in-out infinite}}
+@keyframes program-shine{0%,60%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
 </style>
 </head>
 <body>
@@ -203,7 +213,12 @@
 <p class="topic">تكامل الذكاء الاصطناعي وحوكمته في العلوم الإدارية والمحاسبية والمالية لتعزيز الاستدامة المؤسسية<span>تحديات الحاضر وآفاق المستقبل</span></p>
 <p class="conference-date">موعد انعقاد المؤتمر للفترة من <bdi><time datetime="2026-12-23">23</time>–<time datetime="2026-12-24">24</time></bdi> كانون الأول <bdi>2026</bdi></p>
 <p class="sponsor"><img class="logo" src="./cbi-logo.png" alt="" width="38" height="38"><span class="sponsor-glint">برعاية البنك المركزي العراقي – فرع الموصل</span></p>
+<div class="hero-actions">
+<a class="program-button" href="./conference-program.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="برنامج المؤتمر، ملف PDF يفتح في نافذة جديدة">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 2.8v4M16 2.8v4M3.5 10h17M8 13.7h8M8 17h5"/></svg>
+<span>برنامج المؤتمر</span></a>
 <a class="button" href="#restaurant">مواعيد الغداء والعشاء</a>
+</div>
 </div>
 </section>
 <section class="city-gallery" aria-label="صور كلية الإدارة والاقتصاد وجامعة الموصل">
